@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tüzün Tesisat – Tarkan Usta | 7/24 Karşıyaka, İzmir</title>
+<meta name="description" content="Tüzün Tesisat – İzmir Karşıyaka'da 7/24 su, doğalgaz ve elektrik tesisat hizmetleri. Tarkan Usta ile hemen iletişime geçin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a1628;
+    --deep: #0d2040;
+    --blue: #1a3a5c;
+    --azure: #2e6da4;
+    --sky: #7ab3d4;
+    --foam: #c5dff0;
+    --sand: #f0ece3;
+    --white: #fefefe;
+    --amber: #e08c2a;
+    --amber-light: #f0ad57;
+    --text: #1a1a2e;
+    --muted: #6e7a8a;
+    --wa: #25D366;
+    --emergency: #e63946;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── EMERGENCY BANNER ── */
+  .emergency-bar {
+    background: var(--emergency);
+    text-align: center;
+    padding: 0.55rem 5%;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .emergency-bar a {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,0.18);
+    padding: 0.2rem 0.8rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: background .2s;
+  }
+  .emergency-bar a:hover { background: rgba(255,255,255,0.28); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(122,179,212,0.12);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--foam);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.52);
+    text-decoration: none;
+    font-size: 0.73rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--foam); }
+  .nav-emergency {
+    display: flex !important; align-items: center; gap: 0.4rem;
+    background: var(--emergency) !important;
+    color: #fff !important;
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    font-size: 0.72rem !important;
+    animation: emergencyPulse 2s infinite;
+  }
+  @keyframes emergencyPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(230,57,70,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(230,57,70,0); }
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--foam); transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--ocean);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 6rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sea wave background */
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 180px; pointer-events: none;
+  }
+  .hero-waves svg { width: 100%; height: 100%; }
+
+  .hero-light {
+    position: absolute;
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(26,58,92,0.7) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -55%);
+    pointer-events: none;
+  }
+  .hero-stars {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(197,223,240,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* 7/24 badge */
+  .badge-247 {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(230,57,70,0.12);
+    border: 1px solid rgba(230,57,70,0.35);
+    color: #ff8a93;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeUp .8s ease both;
+  }
+  .badge-247::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--emergency);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    position: relative;
+    animation: fadeUp .9s ease .1s both;
+  }
+  .hero-title .name { display: block; font-weight: 600; }
+  .hero-title .sub {
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sky);
+    font-size: 0.65em;
+    margin-top: 0.15em;
+  }
+  .hero-title .loc {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 0.22em;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 0.8em;
+  }
+
+  .hero-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(122,179,212,0.5), transparent);
+    margin: 2rem auto;
+    position: relative;
+    animation: fadeUp .9s ease .2s both;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.85rem, 2vw, 0.96rem);
+    color: rgba(255,255,255,0.4);
+    line-height: 1.85;
+    max-width: 450px;
+    letter-spacing: 0.03em;
+    position: relative;
+    animation: fadeUp .9s ease .25s both;
+  }
+  .hero-sub strong { color: var(--foam); font-weight: 500; }
+
+  .hero-btns {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    position: relative;
+    animation: fadeUp .9s ease .35s both;
+  }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--wa);
+    color: #fff; text-decoration: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: filter .25s, transform .2s;
+  }
+  .btn-wa:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .btn-call {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 2px;
+    border: 1px solid rgba(197,223,240,0.2);
+    transition: border-color .25s, color .25s, transform .2s;
+  }
+  .btn-call:hover { border-color: var(--sky); color: var(--sky); transform: translateY(-2px); }
+
+  .hero-stats {
+    margin-top: 4rem;
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    position: relative;
+    animation: fadeUp .9s ease .45s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem; font-weight: 300;
+    color: var(--amber-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.28);
+    margin-top: 0.35rem;
+  }
+
+  /* ── SERVICES SCOPE ── */
+  #kapsam {
+    background: var(--deep);
+    padding: 5rem 5%;
+    border-top: 1px solid rgba(122,179,212,0.1);
+    border-bottom: 1px solid rgba(122,179,212,0.1);
+  }
+  .scope-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 300;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 0.6rem;
+  }
+  .scope-sub {
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+  }
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(122,179,212,0.1);
+    border: 1px solid rgba(122,179,212,0.1);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .scope-card {
+    background: var(--deep);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: background .3s;
+  }
+  .scope-card:hover { background: var(--blue); }
+  .scope-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .scope-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--foam);
+    margin-bottom: 0.4rem;
+  }
+  .scope-desc { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.6; }
+
+  @media (max-width: 600px) {
+    .scope-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SERVICES ── */
+  #hizmetler {
+    padding: 7rem 5%;
+    background: var(--sand);
+  }
+  .sec-tag {
+    font-size: 0.63rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--azure); text-align: center; margin-bottom: 0.6rem;
+  }
+  .sec-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300; color: var(--ocean);
+    text-align: center; line-height: 1.2;
+  }
+  .sec-title em { font-style: italic; color: var(--azure); }
+  .sec-bar { width: 36px; height: 3px; background: var(--amber); margin: 1.2rem auto 3.5rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .s-card {
+    background: var(--white);
+    padding: 2rem 1.8rem;
+    border-left: 3px solid transparent;
+    transition: border-color .3s, transform .2s, box-shadow .2s;
+  }
+  .s-card:hover {
+    border-left-color: var(--azure);
+    transform: translateX(4px);
+    box-shadow: 4px 8px 32px rgba(10,22,40,0.08);
+  }
+  .s-icon { font-size: 1.5rem; margin-bottom: 0.9rem; }
+  .s-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem; font-weight: 400;
+    color: var(--ocean); margin-bottom: 0.5rem;
+  }
+  .s-desc { font-size: 0.78rem; line-height: 1.75; color: var(--muted); }
+
+  /* ── WHY ── */
+  #neden {
+    padding: 7rem 5%;
+    background: var(--ocean);
+    position: relative; overflow: hidden;
+  }
+  .neden-shimmer {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(26,58,92,0.4) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(46,109,164,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  #neden .sec-title { color: #fff; }
+  #neden .sec-title em { color: var(--sky); }
+  #neden .sec-tag { color: var(--sky); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .why-card {
+    padding: 1.8rem;
+    border: 1px solid rgba(122,179,212,0.1);
+    border-radius: 2px;
+    position: relative;
+    transition: border-color .3s, background .3s;
+    overflow: hidden;
+  }
+  .why-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--azure), var(--sky));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .why-card:hover::after { transform: scaleX(1); }
+  .why-card:hover { border-color: rgba(122,179,212,0.25); background: rgba(122,179,212,0.04); }
+  .why-icon-wrap {
+    width: 38px; height: 38px;
+    background: rgba(46,109,164,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .why-title { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--sky); margin-bottom: 0.4rem; }
+  .why-desc { font-size: 0.77rem; line-height: 1.75; color: rgba(255,255,255,0.37); }
+
+  /* ── HOURS ── */
+  #saatler {
+    padding: 6rem 5%;
+    background: var(--sand);
+  }
+  .hours-wrap {
+    max-width: 520px; margin: 0 auto;
+    border: 1px solid rgba(46,109,164,0.15);
+    overflow: hidden;
+  }
+  .hours-top {
+    background: var(--deep);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .hours-top h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--foam); }
+  .always-open {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--emergency);
+    background: rgba(230,57,70,0.1);
+    padding: 0.28rem 0.7rem;
+    border-radius: 50px;
+    border: 1px solid rgba(230,57,70,0.25);
+  }
+  .always-open::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--emergency);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+  .h-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.78rem 2rem;
+    border-bottom: 1px solid rgba(46,109,164,0.07);
+    font-size: 0.8rem;
+  }
+  .h-row:last-child { border-bottom: none; }
+  .h-day { font-weight: 500; color: var(--text); }
+  .h-time {
+    display: flex; align-items: center; gap: 0.4rem;
+    color: var(--emergency); font-weight: 500; font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── REVIEWS ── */
+  #yorumlar {
+    padding: 7rem 5%;
+    background: #e8eef5;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .r-card {
+    background: var(--white);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .r-ocean-accent {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--azure), var(--sky), var(--foam));
+  }
+  .r-card:hover { transform: translateY(-4px); box-shadow: 0 14px 38px rgba(10,22,40,0.1); }
+  .r-stars { color: var(--amber); font-size: 0.78rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .r-text { font-size: 0.84rem; line-height: 1.82; color: var(--text); font-style: italic; margin-bottom: 1.2rem; }
+  .r-name { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .r-date { font-size: 0.65rem; color: #bbb; margin-top: 2px; }
+  .r-quote {
+    position: absolute; top: 1.2rem; right: 1.6rem;
+    font-family: 'Fraunces', serif;
+    font-size: 3.8rem; color: rgba(46,109,164,0.07);
+    line-height: 1;
+  }
+
+  /* ── CTA ── */
+  #iletisim {
+    padding: 8rem 5%;
+    background: var(--ocean);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #iletisim::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(26,58,92,0.7) 0%, transparent 70%);
+  }
+  .cta-emergency-note {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(230,57,70,0.1);
+    border: 1px solid rgba(230,57,70,0.25);
+    color: #ff8a93;
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 50px;
+    margin-bottom: 1.5rem; position: relative;
+  }
+  .cta-emergency-note::before { content:''; width:6px; height:6px; background:var(--emergency); border-radius:50%; animation:blink 1.2s infinite; }
+  .cta-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    font-weight: 300; color: #fff; line-height: 1.18;
+    margin-bottom: 1rem; position: relative;
+  }
+  .cta-title em { font-style: italic; color: var(--sky); }
+  .cta-sub { font-size: 0.86rem; color: rgba(255,255,255,0.38); margin-bottom: 2.8rem; position: relative; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-wa-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--wa); color: #fff; text-decoration: none;
+    padding: 1rem 2.2rem;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 3px;
+    transition: filter .25s, transform .2s;
+  }
+  .btn-wa-cta:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .btn-call-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent; color: rgba(255,255,255,0.72); text-decoration: none;
+    padding: 1rem 2.2rem;
+    font-size: 0.8rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 3px;
+    border: 1px solid rgba(197,223,240,0.2);
+    transition: border-color .25s, color .25s, transform .2s;
+  }
+  .btn-call-cta:hover { border-color: var(--sky); color: var(--sky); transform: translateY(-2px); }
+
+  .cta-info {
+    margin-top: 3rem;
+    display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    position: relative;
+  }
+  .cta-info-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.74rem; color: rgba(255,255,255,0.28); letter-spacing: 0.05em;
+  }
+  .cta-info-item span { color: var(--sky); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060d18;
+    padding: 1.8rem 5%;
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 1rem;
+    border-top: 1px solid rgba(122,179,212,0.08);
+  }
+  .f-brand { font-family: 'Fraunces', serif; font-size: 0.95rem; color: rgba(255,255,255,0.28); }
+  .f-brand strong { color: var(--foam); }
+  .f-note { font-size: 0.65rem; color: rgba(255,255,255,0.16); letter-spacing: 0.06em; }
+
+  /* ── WA FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 200;
+    display: flex; align-items: center; gap: 0.65rem;
+    background: var(--wa); color: #fff; text-decoration: none;
+    padding: 0.82rem 1.4rem 0.82rem 1rem;
+    border-radius: 50px;
+    font-size: 0.76rem; font-weight: 500; letter-spacing: 0.08em;
+    box-shadow: 0 6px 28px rgba(37,211,102,0.35);
+    animation: waPulse 2.5s infinite;
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.04); }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 6px 28px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 8px 42px rgba(37,211,102,0.6); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; gap: 1.2rem; }
+    .nav-links.open {
+      display: flex;
+      position: fixed; top: 88px; left: 0; right: 0;
+      background: var(--ocean);
+      padding: 2rem 5%;
+      border-top: 1px solid rgba(122,179,212,0.1);
+    }
+    .nav-links a { font-size: 0.95rem; }
+    .hamburger { display: flex; }
+    .btn-call { display: none; }
+    .wa-float span { display: none; }
+    .wa-float { padding: 0.9rem; border-radius: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency-bar">
+  🚨 7/24 ACİL TESİSAT HİZMETİ &nbsp;·&nbsp; İzmir Karşıyaka
+  <a href="tel:+905438101970">Hemen Ara: 0543 810 19 70</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Tüzün Tesisat
+    <span>7/24 · Karşıyaka, İzmir</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#kapsam">Hizmet Kapsamı</a></li>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="tel:+905438101970" class="nav-emergency">🚨 ACİL ARA</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-light"></div>
+  <div class="hero-stars"></div>
+
+  <div class="badge-247">7/24 Acil Tesisat Hizmetindeyiz</div>
+
+  <h1 class="hero-title">
+    <span class="name">Tüzün</span>
+    <span class="sub">Tesisat</span>
+    <span class="loc">Tarkan Usta · Karşıyaka · İzmir</span>
+  </h1>
+
+  <div class="hero-line"></div>
+
+  <p class="hero-sub">
+    <strong>Su, doğalgaz ve elektrik</strong> tesisat hizmetleri.<br>
+    Gece yarısı, tatil, hafta sonu — her zaman yanınızdayız.<br>
+    Güvenilir, bilgili, pratik çözümler.
+  </p>
+
+  <div class="hero-btns">
+    <a href="https://wa.me/905438101970?text=Merhaba%20Tarkan%20Bey%2C%20tesisat%20hizmeti%20almak%20istiyorum."
+       class="btn-wa" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp'tan Yazın
+    </a>
+    <a href="tel:+905438101970" class="btn-call">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 010 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Hemen Ara
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4.8</div>
+      <div class="stat-label">Google Puanı</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7/24</div>
+      <div class="stat-label">Acil Hizmet</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Hizmet Alanı</div>
+    </div>
+  </div>
+
+  <!-- Wave decoration -->
+  <div class="hero-waves">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 C240,140 480,20 720,80 C960,140 1200,20 1440,80 L1440,180 L0,180 Z" fill="rgba(240,236,227,0.04)"/>
+      <path d="M0,110 C360,60 720,160 1080,110 C1260,85 1380,130 1440,110 L1440,180 L0,180 Z" fill="rgba(240,236,227,0.03)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SERVICE SCOPE -->
+<section id="kapsam">
+  <h2 class="scope-title">Su · Doğalgaz · Elektrik</h2>
+  <p class="scope-sub">Tek telefonda üç farklı tesisat sorununuzu birden çözüyoruz</p>
+  <div class="scope-grid">
+    <div class="scope-card">
+      <div class="scope-icon">💧</div>
+      <div class="scope-name">Su Tesisatı</div>
+      <p class="scope-desc">Boru patlaması, musluk, banyo, klozet ve her türlü su tesisat hizmeti.</p>
+    </div>
+    <div class="scope-card">
+      <div class="scope-icon">🔥</div>
+      <div class="scope-name">Doğalgaz</div>
+      <p class="scope-desc">Doğalgaz bağlantısı, kaçak kontrolü, kombi ve doğalgaz hattı işlemleri.</p>
+    </div>
+    <div class="scope-card">
+      <div class="scope-icon">⚡</div>
+      <div class="scope-name">Elektrik</div>
+      <p class="scope-desc">Elektrik arızaları, priz, aydınlatma ve genel elektrik tesisat çözümleri.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="hizmetler">
+  <p class="sec-tag">Ne Yapıyoruz</p>
+  <h2 class="sec-title">Tesisat <em>Hizmetleri</em></h2>
+  <div class="sec-bar"></div>
+
+  <div class="services-grid">
+    <div class="s-card">
+      <div class="s-icon">🚿</div>
+      <h3 class="s-name">Banyo & Duş</h3>
+      <p class="s-desc">Duş montajı, batarya değişimi, lavabo bağlantısı. Hızlı ve estetik işçilik.</p>
+    </div>
+    <div class="s-card">
+      <div class="s-icon">🚰</div>
+      <h3 class="s-name">Boru Patlaması</h3>
+      <p class="s-desc">Acil boru patlaması müdahalesi. 7/24 ulaşılabilir, hızlı ve kalıcı onarım.</p>
+    </div>
+    <div class="s-card">
+      <div class="s-icon">🔧</div>
+      <h3 class="s-name">Musluk & Vana</h3>
+      <p class="s-desc">Her marka musluk montaj ve tamiri, vana değişimi, sızdırmazlık işlemleri.</p>
+    </div>
+    <div class="s-card">
+      <div class="s-icon">🔥</div>
+      <h3 class="s-name">Doğalgaz Hattı</h3>
+      <p class="s-desc">Ocak montajı, kaçak kontrolü, doğalgaz boru bağlantısı ve kombi işlemleri.</p>
+    </div>
+    <div class="s-card">
+      <div class="s-icon">⚡</div>
+      <h3 class="s-name">Elektrik Arızası</h3>
+      <p class="s-desc">Priz, sigorta, aydınlatma ve genel elektrik arızalarına hızlı müdahale.</p>
+    </div>
+    <div class="s-card">
+      <div class="s-icon">🏠</div>
+      <h3 class="s-name">Yeni Taşınma</h3>
+      <p class="s-desc">Yeni eve taşınmada su, gaz ve elektrik tüm sorunlarını tek seferde çözüm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="neden">
+  <div class="neden-shimmer"></div>
+  <p class="sec-tag">Fark Yaratan Özellikler</p>
+  <h2 class="sec-title">Neden <em>Tüzün Tesisat?</em></h2>
+  <div class="sec-bar"></div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon-wrap">🚨</div>
+      <div class="why-title">7/24 Acil Hizmet</div>
+      <p class="why-desc">Hafta sonu, tatil, gece yarısı fark etmez — her an ulaşabilirsiniz. Acil durumlar beklemez.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">🔬</div>
+      <div class="why-title">Bilgili & Deneyimli</div>
+      <p class="why-desc">Müşteriler "güvenilir, bilgili" diye tanımlıyor. Sorunu ilk seferde doğru teşhis eder.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">⚡</div>
+      <div class="why-title">Pratik & Hızlı</div>
+      <p class="why-desc">Temiz, pratik çalışma tarzı. Ortamı dağıtmadan, hızla sonuç alınan müdahaleler.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">🔧</div>
+      <div class="why-title">Geniş Hizmet Kapsamı</div>
+      <p class="why-desc">Su, doğalgaz ve elektrik — üç alan için tek usta. Yeni taşınmada tüm sorunlar tek seferde çözülür.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">🤝</div>
+      <div class="why-title">Güven Veriyor</div>
+      <p class="why-desc">"Tesisatçılardan bu kadar çekmişken Tarkan Bey'e denk geleceğimi söyleseler inanmazdım." — gerçek müşteri yorumu.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">📍</div>
+      <div class="why-title">Karşıyaka Merkezli</div>
+      <p class="why-desc">İzmir Karşıyaka ve çevresine hızlı ulaşım. Acil durumda en kısa sürede kapınızda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="saatler">
+  <p class="sec-tag">Her An Ulaşabilirsiniz</p>
+  <h2 class="sec-title">Çalışma <em>Saatleri</em></h2>
+  <div class="sec-bar"></div>
+
+  <div class="hours-wrap">
+    <div class="hours-top">
+      <h3>Haftanın 7 Günü</h3>
+      <span class="always-open">Şu An Açık</span>
+    </div>
+    <div class="h-row"><span class="h-day">Pazartesi</span><span class="h-time">🔴 24 Saat Açık</span></div>
+    <div class="h-row"><span class="h-day">Salı</span><span class="h-time">🔴 24 Saat Açık</span></div>
+    <div class="h-row"><span class="h-day">Çarşamba</span><span class="h-time">🔴 24 Saat Açık</span></div>
+    <div class="h-row"><span class="h-day">Perşembe</span><span class="h-time">🔴 24 Saat Açık</span></div>
+    <div class="h-row"><span class="h-day">Cuma</span><span class="h-time">🔴 24 Saat Açık</span></div>
+    <div class="h-row"><span class="h-day">Cumartesi</span><span class="h-time">🔴 24 Saat Açık</span></div>
+    <div class="h-row"><span class="h-day">Pazar</span><span class="h-time">🔴 24 Saat Açık</span></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="yorumlar">
+  <p class="sec-tag">Müşteri Deneyimleri</p>
+  <h2 class="sec-title">Ne <em>Dediler?</em></h2>
+  <div class="sec-bar"></div>
+
+  <div class="reviews-grid">
+    <div class="r-card">
+      <div class="r-stars">★★★★★</div>
+      <div class="r-ocean-accent"></div>
+      <p class="r-text">İşinin ehli olduğu anlaşılıyor, temiz ve pratik çalışıyor. Kesinlikle tavsiye ederim. Acil ihtiyaçta yardımcı oldu.</p>
+      <div class="r-name">Hasan Tunç · Yerel Rehber</div>
+      <div class="r-date">2 Ay Önce</div>
+      <div class="r-quote">"</div>
+    </div>
+    <div class="r-card">
+      <div class="r-stars">★★★★★</div>
+      <div class="r-ocean-accent"></div>
+      <p class="r-text">Tarkan Bey evimde patlayan boru için elinden gelenin en iyisini yaptı. Güvenilir, bilgili bir tesisatçı. Tesisatçılardan bu kadar çekmişken böyle birine denk geleceğimi söyleseler inanmazdım.</p>
+      <div class="r-name">Beste Kayra</div>
+      <div class="r-date">1 Yıl Önce</div>
+      <div class="r-quote">"</div>
+    </div>
+    <div class="r-card">
+      <div class="r-stars">★★★★★</div>
+      <div class="r-ocean-accent"></div>
+      <p class="r-text">Yeni taşındığımız evde çok hızlı şekilde tüm işlerimizi halletti. Sadece su değil, elektrik ve doğalgaz sorunlarımızı da çözdü. Kesinlikle tavsiye ederiz.</p>
+      <div class="r-name">Aylin Özman</div>
+      <div class="r-date">1 Yıl Önce</div>
+      <div class="r-quote">"</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="iletisim">
+  <div class="cta-emergency-note">7/24 Acil Hizmet Aktif</div>
+  <h2 class="cta-title">Tesisat Sorununu<br><em>Hemen Çözelim</em></h2>
+  <p class="cta-sub">Gece yarısı, tatil, hafta sonu — her zaman yanınızdayız.</p>
+
+  <div class="cta-btns">
+    <a href="https://wa.me/905438101970?text=Merhaba%20Tarkan%20Bey%2C%20tesisat%20hizmeti%20almak%20istiyorum."
+       class="btn-wa-cta" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp'tan Yaz
+    </a>
+    <a href="tel:+905438101970" class="btn-call-cta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 010 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      0543 810 19 70
+    </a>
+  </div>
+
+  <div class="cta-info">
+    <div class="cta-info-item"><span>📍</span> 1696. Sk. No:45C, Tuna, Karşıyaka / İzmir</div>
+    <div class="cta-info-item"><span>🕐</span> 7 Gün · 24 Saat</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand"><strong>Tüzün Tesisat</strong> — Tarkan Usta · Karşıyaka, İzmir</div>
+  <div class="f-note">© 2025 · Tüm hakları saklıdır.</div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/905438101970?text=Merhaba%20Tarkan%20Bey%2C%20tesisat%20hizmeti%20almak%20istiyorum."
+   class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Hemen Yaz</span>
+</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
